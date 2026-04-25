@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "title": "Review the TODO API endpoints",
+    "isCompleted": false,
+    "createdAt": "2026-04-25T00:00:00.000Z"
+  },
+  {
+    "id": 2,
+    "title": "Try a POST request to create a new TODO",
+    "isCompleted": false,
+    "createdAt": "2026-04-25T00:00:00.000Z"
+  }
+]
