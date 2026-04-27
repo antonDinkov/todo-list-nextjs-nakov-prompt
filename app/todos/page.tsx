@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 
 type Todo = {
   id: number;
@@ -229,6 +230,15 @@ export default function TodosPage() {
   return (
     <div className="min-h-screen bg-[radial-gradient(circle_at_top,_rgba(219,234,254,0.42),_transparent_40%),linear-gradient(180deg,_#f8fafc_0%,_#eef2ff_100%)] px-4 py-8 sm:px-8">
       <main className="mx-auto w-full max-w-6xl space-y-6">
+        <div className="mb-4">
+          <Link
+            href="/"
+            className="inline-flex items-center rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+          >
+            Go Back to Landing Page
+          </Link>
+        </div>
+
         <section className="rounded-3xl border border-slate-200 bg-white/92 p-6 shadow-[0_22px_60px_rgba(15,23,42,0.08)] sm:p-8">
           <h1 className="text-3xl font-semibold tracking-tight text-slate-950 sm:text-4xl">TODO List</h1>
           <p className="mt-2 text-sm text-slate-500">Manage tasks using the API at /api/todos.</p>
