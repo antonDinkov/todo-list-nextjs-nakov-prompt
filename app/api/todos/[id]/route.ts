@@ -12,13 +12,7 @@ function parseTodoId(rawId: string): number | null {
   return id;
 }
 
-export async function GET(
-  _request: NextRequest,
-  { params }: { params: Promise<{ id: string }> },
-) {
-  const { id: rawId } = await params;
-  const id = parseTodoId(rawId);
-
+async function handleGet(id: number) {
   if (id === null) {
     return Response.json({ error: "Invalid TODO id." }, { status: 400 });
   }
@@ -32,13 +26,15 @@ export async function GET(
   return Response.json(todo);
 }
 
-export async function PATCH(
-  request: NextRequest,
-  { params }: { params: Promise<{ id: string }> },
+export async function GET(
+  _request: NextRequest,
+  { params }: { params: { id: string } },
 ) {
-  const { id: rawId } = await params;
-  const id = parseTodoId(rawId);
+  const id = parseTodoId(params.id);
+  return handleGet(id);
+}
 
+async function handlePatch(request: NextRequest, id: number) {
   if (id === null) {
     return Response.json({ error: "Invalid TODO id." }, { status: 400 });
   }
@@ -90,13 +86,15 @@ export async function PATCH(
   return Response.json(todo);
 }
 
-export async function DELETE(
-  _request: NextRequest,
-  { params }: { params: Promise<{ id: string }> },
+export async function PATCH(
+  request: NextRequest,
+  { params }: { params: { id: string } },
 ) {
-  const { id: rawId } = await params;
-  const id = parseTodoId(rawId);
+  const id = parseTodoId(params.id);
+  return handlePatch(request, id);
+}
 
+async function handleDelete(id: number) {
   if (id === null) {
     return Response.json({ error: "Invalid TODO id." }, { status: 400 });
   }
@@ -108,4 +106,12 @@ export async function DELETE(
   }
 
   return Response.json({ message: "TODO deleted." });
+}
+
+export async function DELETE(
+  _request: NextRequest,
+  { params }: { params: { id: string } },
+) {
+  const id = parseTodoId(params.id);
+  return handleDelete(id);
 }

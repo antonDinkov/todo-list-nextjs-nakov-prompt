@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-1 bg-[radial-gradient(circle_at_top,_rgba(251,146,60,0.16),_transparent_28%),linear-gradient(180deg,_#faf7f2_0%,_#f3eee5_100%)] font-sans">
@@ -16,6 +18,14 @@ export default function Home() {
                 first run. Use the endpoints below to list, create, update, and delete
                 TODO items.
               </p>
+              <div className="mt-6">
+                <Link
+                  href="/todos"
+                  className="inline-flex items-center rounded-full bg-amber-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-amber-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-600"
+                >
+                  View Todos
+                </Link>
+              </div>
             </div>
             <div className="rounded-2xl border border-zinc-200 bg-zinc-50 p-5 text-sm text-zinc-700">
               <p className="font-semibold text-zinc-950">Data model</p>
